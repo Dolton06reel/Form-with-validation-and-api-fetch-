@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #999;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        .error {
+            color: #c00000;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: green;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+        <h1>Contact Form</h1>
+
+        <form id="contactForm" novalidate>
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+            <div class="error" id="nameError"></div>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+            <div class="error" id="emailError"></div>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required>
+            <div class="error" id="phoneError"></div>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <div class="error" id="messageError"></div>
+
+            <button type="submit">Submit</button>
+
+            <p id="successMessage" class="success"
+               role="status" aria-live="polite"></p>
+
+        </form>
+    </main>
+
+    <script>
+        const form = document.querySelector("#contactForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let isValid = true;
+
+            const name = document.querySelector("#name").value.trim();
+            const email = document.querySelector("#email").value.trim();
+            const phone = document.querySelector("#phone").value.trim();
+            const message = document.querySelector("#message").value.trim();
+
+            document.querySelectorAll(".error").forEach(function(error) {
+                error.textContent = "";
+            });
+
+            document.querySelector("#successMessage").textContent = "";
+
+            if (name === "") {
+                document.querySelector("#nameError").textContent =
+                    "Please enter your name.";
+                isValid = false;
+            }
+
+            if (email === "") {
+                document.querySelector("#emailError").textContent =
+                    "Please enter your email.";
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.querySelector("#emailError").textContent =
+                    "Please enter a valid email address.";
+                isValid = false;
+            }
+
+            if (phone === "") {
+                document.querySelector("#phoneError").textContent =
+                    "Please enter your phone number.";
+                isValid = false;
+            }
+
+            if (message === "") {
+                document.querySelector("#messageError").textContent =
+                    "Please enter a message.";
+                isValid = false;
+            }
+
+            if (isValid) {
+                document.querySelector("#successMessage").textContent =
+                    "Thank you! Your form was submitted successfully.";
+
+                form.reset();
+            }
+        });
+
+        const fields = ["name", "email", "phone", "message"];
+
+        fields.forEach(function(field) {
+            document.querySelector("#" + field).addEventListener("input", function() {
+                document.querySelector("#" + field + "Error").textContent = "";
+                document.querySelector("#successMessage").textContent = "";
+            });
+        });
+    </script>
+
+</body>
+</html>
